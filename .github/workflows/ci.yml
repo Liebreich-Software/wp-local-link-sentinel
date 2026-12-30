@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  php-lint-and-local-only-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          coverage: none
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: PHP syntax lint across all plugin files
+        run: |
+          set -euo pipefail
+          PHP_COUNT=0
+          while IFS= read -r -d '' file; do
+            php -l "${file}"
+            PHP_COUNT=$((PHP_COUNT + 1))
+          done < <(find . -name '*.php' -not -path './.git/*' -print0)
+          test "${PHP_COUNT}" -gt 0
+          echo "PASS: php -l clean across ${PHP_COUNT} PHP files."
+
+      - name: JavaScript syntax check
+        run: node --check assets/admin.js
+
+      - name: GPLv2 & Guideline-#5 local-only static security guard
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          root = pathlib.Path(".")
+          assert (root / "LICENSE").is_file(), "Missing LICENSE"
+          assert (root / "readme.txt").is_file(), "Missing readme.txt"
+          readme_txt = (root / "readme.txt").read_text(encoding="utf-8")
+          assert "GPLv2" in readme_txt, "readme.txt missing GPLv2 license declaration"
+          main_php = (root / "liebreich-local-link-sentinel.php").read_text(encoding="utf-8")
+          assert "GPLv2" in main_php, "Main plugin header missing GPLv2"
+
+          banned = [
+              ("eval_call", r"\beval\s*\("),
+              ("exec_call", r"\b(?:exec|shell_exec|passthru|proc_open)\s*\("),
+              ("unserialize_call", r"\bunserialize\s*\("),
+              ("curl_call", r"\bcurl_(?:init|exec)\s*\("),
+              ("base64_decode", r"\bbase64_decode\s*\("),
+              ("phone_home_api", r"liebreichsoftware\.com/api"),
+              ("private_key", r"BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY"),
+              ("local_path", r"/srv/remote-workspace|/root/ki"),
+          ]
+          errors = []
+          for p in sorted(root.rglob("*.php")):
+              if ".git" in p.parts:
+                  continue
+              txt = p.read_text(encoding="utf-8")
+              for label, pat in banned:
+                  if re.search(pat, txt, re.I):
+                      errors.append(f"{p}: forbidden {label}")
+          for p in sorted(root.glob("assets/*.js")):
+              txt = p.read_text(encoding="utf-8")
+              for label, pat in banned:
+                  if re.search(pat, txt, re.I):
+                      errors.append(f"{p}: forbidden {label}")
+          if errors:
+              for e in errors:
+                  print("FAIL:", e)
+              raise SystemExit(1)
+          print("PASS: GPLv2 & local-only static security guard clean (0 unsafe PHP/JS, 0 phone-home).")
+          PY
