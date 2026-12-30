@@ -4,7 +4,7 @@ Tags: broken-link-checker, link-checker, 404, seo, woocommerce
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -62,6 +62,10 @@ Major sites (LinkedIn, Amazon, Cloudflare-protected SaaS docs) deliberately bloc
 
 == Changelog ==
 
+= 1.0.1 =
+* Bundled canonical full GNU GPLv2 license text (`LICENSE`) cleanly matching `Liebreich Local Link & Redirect Sentinel`.
+* No functional changes from verified `1.0.0` Free Core (WordPress.org Guideline #5 clean, HPOS compatible).
+
 = 1.0.0 =
 * Initial WordPress.org Free Core release (zero trialware, zero cloud account, zero telemetry).
 * Smart bot-blocker classifier separating `403`/`429`/`999`/WAF challenges from real `404`/`410`/DNS/SSL/loop errors.
@@ -70,6 +74,9 @@ Major sites (LinkedIn, Amazon, Cloudflare-protected SaaS docs) deliberately bloc
 * Clean `uninstall.php` removing only `llls_*` tables, options, transients, and cron hooks.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+License packaging hygiene update bundling the canonical GNU GPLv2 text. Safe drop-in replacement for 1.0.0.
 
 = 1.0.0 =
 Initial release. Requires PHP 8.1+ and WordPress 6.2+ (tested up to WordPress 7.2 and WooCommerce 11.4, HPOS compatible).

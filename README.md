@@ -24,14 +24,14 @@ Zero cloud account. Zero credit card wall. Zero external telemetry. Zero fronten
 
 ---
 
-## Download Verified Free Core (`v1.0.0`)
+## Download Verified Free Core (`v1.0.1`)
 
-Download `liebreich-local-link-sentinel-1.0.0.zip` and `SHA256SUMS.txt` from the [v1.0.0 Release](https://github.com/Liebreich-Software/wp-local-link-sentinel/releases/tag/v1.0.0).
+Download `liebreich-local-link-sentinel-1.0.1.zip` and `SHA256SUMS.txt` from the [v1.0.1 Release](https://github.com/Liebreich-Software/wp-local-link-sentinel/releases/tag/v1.0.1).
 
 ```bash
 sha256sum -c SHA256SUMS.txt
 # Expected:
-# 769fe796fa45b92a2d90bbe632eae504c3a45ecc1d75ecade158d218e99c5202  liebreich-local-link-sentinel-1.0.0.zip
+# b4b83e37b78128b0a27bb4235561d729f283f792fd33654b61957f8dbee7b96a  liebreich-local-link-sentinel-1.0.1.zip
 ```
 
 Install via **WordPress Admin → Plugins → Add New → Upload Plugin**, activate, and open **Tools → Link Sentinel**.
@@ -57,4 +57,4 @@ Install via **WordPress Admin → Plugins → Add New → Upload Plugin**, activ
 ## Notes
 
 - **Optional Separately Distributed Pro Add-On:** This public repository contains **only** the 100% unlocked Free Core (`GPL-2.0-or-later`). Optional agency features (Auto-301/410 Redirect Manager, Bulk CSV/Regex import with rollback, scheduled digest email/webhook alerts, printable A4 reports) are distributed separately outside this repository at [liebreichsoftware.com/de/](https://liebreichsoftware.com/de/).
-- **Packaging Note (`v1.0.0`):** The repository root `LICENSE` names `Liebreich Local Link & Redirect Sentinel` cleanly. The byte-exact sealed `v1.0.0` release ZIP retains its reviewed digest (`769fe796...`); a minor copy-paste plugin label inside the ZIP's bundled `LICENSE` file is queued for cleanup in `v1.0.1` prior to WordPress.org SVN tagging.
+- **License Packaging (`v1.0.1`):** Both this repository root and the `v1.0.1` release ZIP ship the canonical full GNU General Public License Version 2 (`LICENSE`, FSF text) cleanly matching `Liebreich Local Link & Redirect Sentinel`.
